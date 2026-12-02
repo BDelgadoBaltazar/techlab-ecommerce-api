@@ -54,6 +54,10 @@ app.use((req, res) => {
 });
 
 //Inicializo el servidor
-app.listen(PORT, () => {
-    console.log(`Servidor de TechLab corriendo en http://localhost:${PORT}`);
-})
+if(process.env.NODE_ENV !== 'production'){
+    app.listen(PORT, () => {
+        console.log(`Servidor de TechLab corriendo en http://localhost:${PORT}`);
+    });
+}
+
+export default app;
